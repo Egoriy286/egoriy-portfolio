@@ -1,8 +1,7 @@
 "use strict";
 
-const waveCanvas = document.querySelector("#wave-field");
 const meshCanvas = document.querySelector("#mesh-field");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const attentionCanvas = document.querySelector("#attention-field");
 
 function prepare(canvas) {
   const { width, height } = canvas.getBoundingClientRect();
@@ -24,60 +23,6 @@ function stroke(context, points) {
     else context.lineTo(x, y);
   });
   context.stroke();
-}
-
-let phase = 0;
-let waveFrame = 0;
-
-function drawWave() {
-  waveFrame = 0;
-  const { context, width, height } = prepare(waveCanvas);
-  const size = Math.min(width * .36, height * .48);
-  const gridLines = 34;
-  const samples = 92;
-
-  context.fillStyle = "rgba(151, 185, 140, .22)";
-  for (let x = 25; x < width - 18; x += 15) {
-    for (let y = 22; y < height - 14; y += 15) {
-      context.fillRect(x, y, 1, 1);
-    }
-  }
-
-  const scale = 1.21;
-  const domain = Array.from({ length: samples + 1 }, (_, index) => -scale + 2 * scale * index / samples);
-  const project = (x, y) => {
-    const radiusA = Math.hypot(x + .37, y + .14);
-    const radiusB = Math.hypot(x - .53, y - .27);
-    const interference = .31 * Math.cos(15 * radiusA + phase) / (1 + 1.8 * radiusA)
-      + .26 * Math.cos(17 * radiusB - phase) / (1 + 2 * radiusB);
-
-    return [
-      width * .503 + size * (x * 1.05 - y * .75),
-      height * .52 + size * (x * .44 + y * .53 - interference * 1.24),
-    ];
-  };
-
-  context.lineWidth = Math.max(.54, width / 920);
-  const diffusion = context.createLinearGradient(0, height, width, 0);
-  diffusion.addColorStop(0, "rgba(84, 131, 98, .13)");
-  diffusion.addColorStop(.33, "rgba(138, 197, 149, .63)");
-  diffusion.addColorStop(.61, "rgba(222, 251, 148, .9)");
-  diffusion.addColorStop(1, "rgba(124, 191, 157, .28)");
-  context.strokeStyle = diffusion;
-
-  for (let line = 0; line <= gridLines; line += 1) {
-    const parameter = -scale + 2 * scale * line / gridLines;
-    stroke(context, domain.map(value => project(parameter, value)));
-    stroke(context, domain.map(value => project(value, parameter)));
-  }
-
-  const fade = context.createLinearGradient(0, 0, 0, height);
-  fade.addColorStop(0, "rgba(21, 28, 24, .3)");
-  fade.addColorStop(.44, "rgba(21, 28, 24, 0)");
-  fade.addColorStop(.71, "rgba(21, 28, 24, 0)");
-  fade.addColorStop(1, "rgba(21, 28, 24, .56)");
-  context.fillStyle = fade;
-  context.fillRect(0, 0, width, height);
 }
 
 function drawMesh() {
@@ -125,13 +70,24 @@ function drawMesh() {
   });
 }
 
-function updatePhase(event) {
-  if (reduceMotion.matches || event.pointerType !== "mouse") return;
-  const bounds = waveCanvas.getBoundingClientRect();
-  phase = ((event.clientX - bounds.left) / bounds.width - .5) * 2.4;
-  if (!waveFrame) waveFrame = requestAnimationFrame(drawWave);
+function drawAttention() {
+  const { context, width, height } = prepare(attentionCanvas);
+  const count = 15;
+  const cell = Math.min(width, height) * .049;
+  const gap = cell * .17;
+  const edge = (cell + gap) * count - gap;
+  const left = (width - edge) / 2;
+  const top = (height - edge) / 2;
+
+  for (let row = 0; row < count; row += 1) {
+    for (let column = 0; column < count; column += 1) {
+      const distance = row - column;
+      const weight = distance >= 0 ? Math.exp(-distance / 4) * .77 + .12 : .055;
+      context.fillStyle = 'rgba(190, 245, 158, ' + weight + ')';
+      context.fillRect(left + column * (cell + gap), top + row * (cell + gap), cell, cell);
+    }
+  }
 }
 
-new ResizeObserver(drawWave).observe(waveCanvas);
 new ResizeObserver(drawMesh).observe(meshCanvas);
-waveCanvas.addEventListener("pointermove", updatePhase);
+new ResizeObserver(drawAttention).observe(attentionCanvas);

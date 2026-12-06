@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101312">
-  <meta name="description" content="Егорий Монастырев, магистрант СВФУ. Исследования и проекты по вычислительной математике, численным методам и научному машинному обучению.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101312">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6ef">
+  <meta name="description" content="Егорий Монастырев, full-stack разработчик, дизайнер и профессионал в сфере ИИ. Веб- и мобильные приложения, Telegram-боты, ИИ-агенты и 3D-моделирование.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Егорий Монастырев — проекты и история">
-  <meta property="og:description" content="Численные методы, научное машинное обучение и исследовательский код.">
-  <meta property="og:image" content="https://egoriy.mvt25.ru/assets/wavefield.webp">
+  <meta property="og:title" content="Егорий Монастырев — разработка, дизайн и ИИ">
+  <meta property="og:description" content="Веб- и мобильные приложения, Telegram-боты, ИИ-агенты и 3D.">
+  <meta property="og:image" content="https://egoriy.mvt25.ru/assets/egoriy-moscow.webp">
   <meta property="og:url" content="https://egoriy.mvt25.ru/">
   <link rel="canonical" href="https://egoriy.mvt25.ru/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
-  <script src="wave.js" defer></script>
-  <title>Егорий Монастырев — проекты и история</title>
+  <script src="graphics.js" defer></script>
+  <title>Егорий Монастырев — разработка, дизайн и ИИ</title>
 </head>
 <body>
   <a class="skip-link" href="#content">Перейти к содержанию</a>
@@ -25,6 +27,7 @@
       <nav aria-label="Навигация по сайту">
         <a href="#work">Проекты</a>
         <a href="#story">История</a>
+        <a href="#contact">Контакты</a>
       </nav>
       <a class="header-github" href="https://github.com/Egoriy286">GitHub</a>
     </div>
@@ -33,102 +36,196 @@
   <main id="content">
     <section class="hero shell" aria-labelledby="main-title">
       <div class="hero-intro">
-        <p class="eyebrow hero-label"><span aria-hidden="true"></span>Вычислительная математика</p>
+        <p class="eyebrow hero-label"><span aria-hidden="true"></span>Разработка, дизайн и ИИ</p>
         <h1 id="main-title">Егорий<br>Монастырев<span class="hero-period" aria-hidden="true">.</span></h1>
-        <p class="hero-description">Исследую, как численные методы и машинное обучение помогают решать задачи математической физики.</p>
-        <a class="button button-primary" href="#work">Смотреть проекты</a>
-      </div>
-      <figure class="hero-art">
-        <div class="hero-visual">
-          <canvas id="wave-field" aria-hidden="true"></canvas>
-          <span class="corner corner-tl" aria-hidden="true"></span>
-          <span class="corner corner-tr" aria-hidden="true"></span>
-          <span class="corner corner-bl" aria-hidden="true"></span>
-          <span class="corner corner-br" aria-hidden="true"></span>
+        <p class="hero-description">Я full-stack разработчик, дизайнер и профессионал в сфере ИИ. Создаю веб- и мобильные приложения, Telegram-ботов и ИИ-агентов.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Смотреть проекты</a>
+          <a class="text-link" href="#contact">Связаться</a>
         </div>
-        <figcaption class="hero-caption"><span>Интерференция волн</span><span>Иллюстрация</span></figcaption>
+      </div>
+      <figure class="hero-art hero-portrait">
+        <img src="assets/egoriy-moscow.webp" width="960" height="1280" alt="Егорий Монастырев на фоне главного здания МГУ в Москве" fetchpriority="high">
+        <figcaption class="hero-caption"><span>Москва, главное здание МГУ</span></figcaption>
       </figure>
+    </section>
+
+    <section class="capabilities shell" aria-labelledby="capabilities-title">
+      <div class="section-heading">
+        <h2 id="capabilities-title">Что я делаю</h2>
+      </div>
+      <div class="capabilities-grid">
+        <article class="capability">
+          <p class="eyebrow">Python · C++</p>
+          <h3>Full-stack разработка</h3>
+          <p>Собираю веб-приложения от клиентской части до API и базы данных. Пишу на Python и C++, довожу проекты до запуска.</p>
+        </article>
+        <article class="capability">
+          <p class="eyebrow">Мобильная разработка</p>
+          <h3>Приложения для телефона</h3>
+          <p>Проектирую экраны и навигацию, связываю мобильное приложение с сервером и проверяю основные сценарии.</p>
+        </article>
+        <article class="capability">
+          <p class="eyebrow">Telegram · AI harness</p>
+          <h3>Боты и ИИ-агенты</h3>
+          <p>Разрабатываю Telegram-ботов и ИИ-агентов. Собираю для агентов harness, который связывает модель с инструментами и управляет выполнением задач.</p>
+        </article>
+        <article class="capability">
+          <p class="eyebrow">Дизайн · Blender</p>
+          <h3>Интерфейсы и 3D</h3>
+          <p>Проектирую пользовательские интерфейсы, задаю визуальный стиль приложения и моделирую в Blender.</p>
+        </article>
+      </div>
     </section>
 
     <section class="work-section shell" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Избранные проекты</h2>
-        <p>Исследования и открытый код</p>
+        <p>Приложения и открытый код</p>
       </div>
 
-      <article class="feature">
+      <article class="feature tex-feature">
         <div class="feature-body">
-          <p class="eyebrow">Магистерское исследование</p>
-          <h3>Рассеяние волн<br>в неоднородной среде</h3>
-          <p>Сравниваю многомасштабный метод конечных элементов и нейрооператоры на задаче двумерного рассеяния. Проверяю, как меняется точность на частотах и направлениях падающей волны, которых модели не видели при обучении.</p>
-          <ul class="tech-list" aria-label="Методы">
-            <li>GMsFEM</li>
-            <li>SVD-SNO</li>
-            <li>FNO</li>
+          <p class="eyebrow">Full-stack веб-приложение</p>
+          <h3>LaTeX IDE</h3>
+          <p>Веб-редактор TeX с предпросмотром PDF. Интерфейс написан на Nuxt. На сервере FastAPI принимает исходник и отправляет его в очередь Celery, где документ компилируется в контейнере с TeX Live.</p>
+          <ul class="tech-list" aria-label="Технологии">
+            <li>Nuxt</li>
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>Redis</li>
           </ul>
           <div class="project-links">
-            <a class="button button-light" href="https://github.com/Egoriy286/multiscale-fem-scattering/blob/main/paper/new_paper/main.pdf">Препринт PDF</a>
-            <a class="text-link" href="https://github.com/Egoriy286/multiscale-fem-scattering">Репозиторий</a>
+            <a class="button button-light" href="https://github.com/Egoriy286/Latex-frontend-IDE">Интерфейс</a>
+            <a class="text-link" href="https://github.com/Egoriy286/Latex-backend-IDE">Серверная часть</a>
           </div>
         </div>
-        <figure class="feature-figure">
-          <div class="feature-image"><img src="assets/wavefield.webp" width="1560" height="1003" alt="Рассеянное волновое поле: эталонный МКЭ, предсказание SNO, GMsFEM и карты ошибок" loading="lazy" decoding="async"></div>
-          <figcaption>Результаты эксперимента из репозитория</figcaption>
+        <figure class="tex-figure">
+          <div class="tex-demo" aria-hidden="true">
+            <div class="tex-topbar"><span>main.tex</span><span>Предпросмотр PDF</span></div>
+            <div class="tex-split">
+              <div class="tex-code">
+                <code><span>\documentclass</span>{article}<br><span>\begin</span>{document}<br><br><span>\section*</span>{Wave equation}<br>\[ u_{tt} = c^2 \Delta u \]<br><br><span>\end</span>{document}</code>
+              </div>
+              <div class="tex-page">
+                <p>Wave equation</p>
+                <span>u<sub>tt</sub> = c<sup>2</sup> Δu</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Пример компиляции TeX в PDF</figcaption>
         </figure>
       </article>
 
       <div class="project-grid">
         <article class="project">
-          <div class="project-image"><img src="assets/eikonal.webp" width="1102" height="690" alt="Контуры решения уравнения эйконала, полученного PINN" loading="lazy" decoding="async"></div>
-          <div class="project-body">
-            <h3>Уравнение эйконала</h3>
-            <p>Обучил физически информированную нейросеть в PyTorch и сравнил её решение с методом конечных элементов.</p>
-            <div class="project-links">
-              <a class="text-link" href="https://egoriy286.github.io/PINN-eikonal/">Сайт проекта</a>
-              <a class="text-link" href="https://github.com/Egoriy286/PINN-eikonal">Код</a>
+          <div class="diary-preview" aria-hidden="true">
+            <div class="diary-window">
+              <strong>Дневник МВТ25</strong>
+              <span><i></i> Численные методы</span>
+              <span><i></i> Параллельные вычисления</span>
+              <span><i></i> Учебные материалы</span>
             </div>
           </div>
-        </article>
-        <article class="project">
-          <div class="project-image"><img src="assets/inverse.webp" width="1100" height="734" alt="Точная и восстановленная кривые коэффициента параболического уравнения" loading="lazy" decoding="async"></div>
           <div class="project-body">
-            <h3>Восстановление коэффициента</h3>
-            <p>Решил обратную задачу для параболического уравнения и проверил, как сглаживание помогает восстановить коэффициент по измерениям с шумом.</p>
+            <h3>Дневник МВТ25</h3>
+            <p>Веб-приложение с заданиями, предметами и учебными материалами. Прогресс по заданиям сохраняется на устройстве.</p>
             <div class="project-links">
-              <a class="text-link" href="https://github.com/Egoriy286/inverse-parabolic-coefficient-recovery/blob/main/Preprint-RU.pdf">Препринт PDF</a>
-              <a class="text-link" href="https://github.com/Egoriy286/inverse-parabolic-coefficient-recovery">Код</a>
+              <a class="text-link" href="https://mvt25.ru/">Открыть дневник</a>
+              <a class="text-link" href="https://github.com/Egoriy286/mvt25-diary">Код</a>
             </div>
           </div>
         </article>
         <article class="project project-mesh">
           <div class="mesh-preview" aria-hidden="true"><canvas id="mesh-field"></canvas></div>
           <div class="project-body">
-            <h3>Из STL в CAD</h3>
-            <p>Собрал прототип преобразования STL-детали в CAD. Языковая модель получает шесть видов детали, а приложение запускает код CadQuery и сравнивает полученную геометрию с исходной.</p>
+            <h3>Mesh2CAD</h3>
+            <p>Прототип преобразования STL в CAD. Языковая модель получает шесть видов детали, приложение запускает код CadQuery и оценивает, насколько совпадают объёмы двух моделей.</p>
             <div class="project-links">
               <a class="text-link" href="https://github.com/Egoriy286/mesh2cad">Репозиторий</a>
             </div>
           </div>
         </article>
+        <article class="project">
+          <div class="attention-preview" aria-hidden="true"><canvas id="attention-field"></canvas></div>
+          <div class="project-body">
+            <h3>Трансформер на JAX</h3>
+            <p>Реализовал decoder-only трансформер с нуля на JAX. Написал токеновые и позиционные эмбеддинги, механизм внимания и цикл обучения для предсказания следующего токена.</p>
+            <div class="project-links">
+              <a class="text-link" href="https://github.com/Egoriy286/transformer-from-scratch-jax">Репозиторий</a>
+            </div>
+          </div>
+        </article>
       </div>
+      <details class="research-archive">
+        <summary>Исследования по вычислительной математике</summary>
+        <div class="research-grid">
+          <article>
+            <img src="assets/wavefield.webp" width="1560" height="1003" alt="Сравнение рассеянных волновых полей и карты ошибок" loading="lazy" decoding="async">
+            <h3>Рассеяние волн</h3>
+            <p>Сравнение GMsFEM и нейрооператоров в неоднородной среде.</p>
+            <a class="text-link" href="https://github.com/Egoriy286/multiscale-fem-scattering">Репозиторий</a>
+          </article>
+          <article>
+            <img src="assets/eikonal.webp" width="1102" height="690" alt="Контуры решения уравнения эйконала с PINN" loading="lazy" decoding="async">
+            <h3>Уравнение эйконала</h3>
+            <p>Физически информированная нейросеть в PyTorch и сравнение с МКЭ.</p>
+            <a class="text-link" href="https://egoriy286.github.io/PINN-eikonal/">Сайт проекта</a>
+          </article>
+          <article>
+            <img src="assets/inverse.webp" width="1100" height="734" alt="Точная и восстановленная кривые коэффициента параболического уравнения" loading="lazy" decoding="async">
+            <h3>Восстановление коэффициента</h3>
+            <p>Обратная задача для параболического уравнения с шумом в измерениях.</p>
+            <a class="text-link" href="https://github.com/Egoriy286/inverse-parabolic-coefficient-recovery/blob/main/Preprint-RU.pdf">Препринт PDF</a>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section class="story-section shell" id="story" aria-labelledby="story-title">
       <div class="story-intro">
         <p class="eyebrow">СВФУ · Якутск</p>
         <h2 id="story-title">Моя история</h2>
-        <p>Я учусь в магистратуре СВФУ по направлению «Вычислительные технологии». Меня интересуют задачи, в которых по уравнению можно предсказать поведение системы или по измерениям восстановить её свойства.</p>
+        <p>Учусь в магистратуре СВФУ по направлению «Вычислительные технологии». Математика привела меня к машинному обучению. Сейчас я применяю его и в исследованиях, и в приложениях, где за моделью стоят интерфейс, сервер и рабочий сценарий.</p>
       </div>
       <ol class="timeline">
         <li>
           <span class="timeline-date">2025</span>
-          <div><h3>От прикладной математики к PINN</h3><p>В Институте математики и информатики СВФУ занялся физически информированными нейросетями. На конференции «Аммосов–2025» представил исследование уравнения эйконала и получил диплом II степени.</p><a class="text-link timeline-source" href="https://www.s-vfu.ru/universitet/rukovodstvo-i-struktura/strukturnye-podrazdeleniya/dnii/otdel-organizatsii-nirs-i-muis/science_konf/folder3/%D0%98%D1%82%D0%BE%D0%B3%D0%B8.pdf#page=15">Итоги конференции</a></div>
+          <div>
+            <h3>От прикладной математики к PINN</h3>
+            <p>На конференции «Аммосов–2025» представил исследование уравнения эйконала и получил диплом II степени.</p>
+            <a class="text-link timeline-source" href="https://www.s-vfu.ru/universitet/rukovodstvo-i-struktura/strukturnye-podrazdeleniya/dnii/otdel-organizatsii-nirs-i-muis/science_konf/folder3/%D0%98%D1%82%D0%BE%D0%B3%D0%B8.pdf#page=15">Итоги конференции</a>
+          </div>
         </li>
         <li>
           <span class="timeline-date">2026</span>
-          <div><h3>Обратные задачи и рассеяние волн</h3><p>Исследовал восстановление коэффициента по зашумлённым данным. В магистерской работе сравниваю, как численные методы и нейрооператоры предсказывают рассеяние волн в неоднородной среде.</p></div>
+          <div>
+            <h3>Приложения и научный код</h3>
+            <p>Собрал LaTeX IDE и прототип Mesh2CAD. В магистерской работе сравниваю, как численные методы и нейрооператоры предсказывают рассеяние волн в неоднородной среде.</p>
+          </div>
         </li>
       </ol>
+      <div class="trip-gallery">
+        <h3>Кадры из поездки в Москву</h3>
+        <div class="trip-grid">
+          <figure>
+            <a href="assets/moscow-city.webp" aria-label="Открыть фотографию башен Москва-Сити"><img src="assets/moscow-city.webp" width="855" height="1140" alt="Башни Москва-Сити днём" loading="lazy" decoding="async"></a>
+            <figcaption>Москва-Сити</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/moscow-aerial.webp" aria-label="Открыть фотографию ночного города из иллюминатора"><img src="assets/moscow-aerial.webp" width="720" height="1280" alt="Огни ночного города из окна самолёта" loading="lazy" decoding="async"></a>
+            <figcaption>Ночной город из иллюминатора</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section shell" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Связаться со мной</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="https://t.me/egoriylm"><span>Telegram</span><strong>@egoriylm</strong></a>
+        <a class="contact-link" href="mailto:egoriylm@gmail.com"><span>Почта</span><strong>egoriylm@gmail.com</strong></a>
+      </div>
     </section>
   </main>
 
